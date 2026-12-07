@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETERNIA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="loginScreen">
+    <div class="login-panel">
+      <div class="logo">ETERNIA</div>
+      <p class="subtitle">Un mundo por descubrir</p>
+
+      <input
+        id="playerName"
+        type="text"
+        maxlength="16"
+        placeholder="Nombre de aventurero"
+        autocomplete="off"
+      >
+
+      <button id="joinButton">ENTRAR AL MUNDO</button>
+      <p id="loginError"></p>
+      <p class="small-text">Explora. Combate. Descubre.</p>
+    </div>
+  </div>
+
+  <div id="gameUI" class="hidden">
+    <header class="topbar">
+      <div class="game-logo">ETERNIA</div>
+      <div class="region-name">Bosque de Eldoria</div>
+      <div class="online">
+        <span class="online-dot"></span>
+        <span id="onlineCount">1</span> jugadores
+      </div>
+    </header>
+
+    <main id="gameContainer">
+      <canvas id="gameCanvas"></canvas>
+
+      <div class="player-hud">
+        <div class="player-name" id="hudName">Aventurero</div>
+        <div class="bar-label">VIDA</div>
+        <div class="bar">
+          <div class="health-fill"></div>
+        </div>
+        <div class="bar-label">MANÁ</div>
+        <div class="bar">
+          <div class="mana-fill"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <span>W A S D</span> o <span>↑ ↓ ← →</span> para moverte
+      </div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/multiplayer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
